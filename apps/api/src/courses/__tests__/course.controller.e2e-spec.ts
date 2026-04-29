@@ -2566,6 +2566,7 @@ describe("CourseController (e2e)", () => {
             status: "published",
             settings: {
               lessonSequenceEnabled: true,
+              lessonCommentsEnabled: true,
               quizFeedbackEnabled: false,
             },
           });
@@ -2702,6 +2703,7 @@ describe("CourseController (e2e)", () => {
             status: "published",
             settings: {
               lessonSequenceEnabled: false,
+              lessonCommentsEnabled: true,
               quizFeedbackEnabled: false,
             },
           });
@@ -2770,6 +2772,7 @@ describe("CourseController (e2e)", () => {
             status: "published",
             settings: {
               lessonSequenceEnabled: true,
+              lessonCommentsEnabled: true,
               quizFeedbackEnabled: true,
             },
           });

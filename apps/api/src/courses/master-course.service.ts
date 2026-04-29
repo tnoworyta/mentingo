@@ -17,7 +17,11 @@ import { eq } from "drizzle-orm";
 import { DatabasePg } from "src/common";
 import { buildJsonbField, setJsonbField } from "src/common/helpers/sqlHelpers";
 import { hasPermission } from "src/common/permissions/permission.utils";
-import { LESSON_SEQUENCE_ENABLED, QUIZ_FEEDBACK_ENABLED } from "src/courses/constants";
+import {
+  LESSON_COMMENTS_ENABLED,
+  LESSON_SEQUENCE_ENABLED,
+  QUIZ_FEEDBACK_ENABLED,
+} from "src/courses/constants";
 import { MasterCourseQueueService } from "src/courses/master-course.queue.service";
 import { MasterCourseRepository } from "src/courses/master-course.repository";
 import { RESOURCE_RELATIONSHIP_TYPES } from "src/file/file.constants";
@@ -268,6 +272,7 @@ export class MasterCourseService {
       const sourceLanguage = sourceSnapshot.course.baseLanguage;
       const courseSettings = this.normalizeJsonb<CoursesSettings>(sourceSnapshot.course.settings, {
         lessonSequenceEnabled: LESSON_SEQUENCE_ENABLED,
+        lessonCommentsEnabled: LESSON_COMMENTS_ENABLED,
         quizFeedbackEnabled: QUIZ_FEEDBACK_ENABLED,
         certificateSignature: null,
         certificateFontColor: null,

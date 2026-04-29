@@ -132,7 +132,7 @@ describe("LessonController (e2e) - lesson comments", () => {
       authorId: contentCreator.id,
       categoryId: category.id,
       status: "published",
-      settings: { lessonSequenceEnabled: false, quizFeedbackEnabled: true },
+      settings: { lessonSequenceEnabled: false, lessonCommentsEnabled: true, quizFeedbackEnabled: true },
     });
     const chapter = await chapterFactory.create({ courseId: course.id });
     await enrollStudentToCourse(student.id, course.id);
@@ -179,7 +179,7 @@ describe("LessonController (e2e) - lesson comments", () => {
       authorId: contentCreator.id,
       categoryId: category.id,
       status: "published",
-      settings: { lessonSequenceEnabled: false, quizFeedbackEnabled: true },
+      settings: { lessonSequenceEnabled: false, lessonCommentsEnabled: true, quizFeedbackEnabled: true },
     });
     const chapter = await chapterFactory.create({ courseId: course.id });
     await enrollStudentToCourse(student.id, course.id);
@@ -238,7 +238,7 @@ describe("LessonController (e2e) - lesson comments", () => {
       authorId: contentCreator.id,
       categoryId: category.id,
       status: "published",
-      settings: { lessonSequenceEnabled: false, quizFeedbackEnabled: true },
+      settings: { lessonSequenceEnabled: false, lessonCommentsEnabled: true, quizFeedbackEnabled: true },
     });
     const chapter = await chapterFactory.create({ courseId: course.id });
     const lesson = await createContentLesson(chapter.id);
@@ -255,4 +255,3 @@ describe("LessonController (e2e) - lesson comments", () => {
       .expect(403);
   });
 });
-

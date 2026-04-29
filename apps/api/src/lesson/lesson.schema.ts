@@ -199,6 +199,7 @@ export const lessonShowSchema = Type.Object({
   hasAutoplayTrigger: Type.Optional(Type.Boolean()),
   videos: Type.Optional(Type.Array(Type.String())),
   isQuizFeedbackRedacted: Type.Optional(Type.Boolean()),
+  lessonCommentsEnabled: Type.Boolean(),
   aiMentorDetails: Type.Optional(
     Type.Union([
       Type.Object({

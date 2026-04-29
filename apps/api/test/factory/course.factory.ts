@@ -3,7 +3,11 @@ import { getTableColumns, sql } from "drizzle-orm";
 import { Factory } from "fishery";
 
 import { buildJsonbField } from "src/common/helpers/sqlHelpers";
-import { LESSON_SEQUENCE_ENABLED, QUIZ_FEEDBACK_ENABLED } from "src/courses/constants";
+import {
+  LESSON_COMMENTS_ENABLED,
+  LESSON_SEQUENCE_ENABLED,
+  QUIZ_FEEDBACK_ENABLED,
+} from "src/courses/constants";
 
 import { categories, courses, users } from "../../src/storage/schema";
 
@@ -97,6 +101,7 @@ export const createCourseFactory = (db: DatabasePg) => {
       availableLocales: ["en"],
       settings: {
         lessonSequenceEnabled: LESSON_SEQUENCE_ENABLED,
+        lessonCommentsEnabled: LESSON_COMMENTS_ENABLED,
         quizFeedbackEnabled: QUIZ_FEEDBACK_ENABLED,
         certificateSignature: null,
         certificateFontColor: null,

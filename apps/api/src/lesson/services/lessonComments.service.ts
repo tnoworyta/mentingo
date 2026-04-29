@@ -37,6 +37,8 @@ export class LessonCommentsService {
     const lesson = await this.lessonRepository.getLessonDetails(lessonId, currentUser.userId);
     if (!lesson) throw new NotFoundException("Lesson not found");
     if (!lesson.isEnrolled) throw new ForbiddenException("You don't have access to this lesson");
+    if (!lesson.lessonCommentsEnabled)
+      throw new ForbiddenException("Lesson comments are disabled for this course");
   }
 
   private async buildAvatarUrl(avatarReference: string | null): Promise<string | null> {

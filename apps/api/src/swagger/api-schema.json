@@ -5325,7 +5325,7 @@
           }
         },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18860,6 +18860,9 @@
           "lessonSequenceEnabled": {
             "type": "boolean"
           },
+          "lessonCommentsEnabled": {
+            "type": "boolean"
+          },
           "quizFeedbackEnabled": {
             "type": "boolean"
           },
@@ -18904,6 +18907,10 @@
                 "default": false,
                 "type": "boolean"
               },
+              "lessonCommentsEnabled": {
+                "default": true,
+                "type": "boolean"
+              },
               "quizFeedbackEnabled": {
                 "default": true,
                 "type": "boolean"
@@ -18943,6 +18950,7 @@
             },
             "required": [
               "lessonSequenceEnabled",
+              "lessonCommentsEnabled",
               "quizFeedbackEnabled",
               "certificateSignature",
               "certificateFontColor",
@@ -20800,6 +20808,9 @@
               "isQuizFeedbackRedacted": {
                 "type": "boolean"
               },
+              "lessonCommentsEnabled": {
+                "type": "boolean"
+              },
               "aiMentorDetails": {
                 "anyOf": [
                   {
@@ -20905,7 +20916,8 @@
               "attempts",
               "updatedAt",
               "displayOrder",
-              "nextLessonId"
+              "nextLessonId",
+              "lessonCommentsEnabled"
             ]
           }
         },

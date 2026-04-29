@@ -221,6 +221,7 @@ describe("LessonController (e2e) - quiz feedback redaction", () => {
         status: "published",
         settings: {
           lessonSequenceEnabled: false,
+          lessonCommentsEnabled: true,
           quizFeedbackEnabled: false,
         },
       });
@@ -264,6 +265,7 @@ describe("LessonController (e2e) - quiz feedback redaction", () => {
         status: "published",
         settings: {
           lessonSequenceEnabled: false,
+          lessonCommentsEnabled: true,
           quizFeedbackEnabled: true,
         },
       });
@@ -307,6 +309,7 @@ describe("LessonController (e2e) - quiz feedback redaction", () => {
         status: "published",
         settings: {
           lessonSequenceEnabled: false,
+          lessonCommentsEnabled: true,
           quizFeedbackEnabled: false,
         },
       });
@@ -341,6 +344,7 @@ describe("LessonController (e2e) - quiz feedback redaction", () => {
         status: "published",
         settings: {
           lessonSequenceEnabled: false,
+          lessonCommentsEnabled: true,
           quizFeedbackEnabled: false,
         },
       });
@@ -382,6 +386,7 @@ describe("LessonController (e2e) - quiz feedback redaction", () => {
         status: "published",
         settings: {
           lessonSequenceEnabled: false,
+          lessonCommentsEnabled: true,
           quizFeedbackEnabled: true,
         },
       });
@@ -427,6 +432,7 @@ describe("LessonController (e2e) - quiz feedback redaction", () => {
         status: "published",
         settings: {
           lessonSequenceEnabled: false,
+          lessonCommentsEnabled: true,
           quizFeedbackEnabled: true,
         },
       });

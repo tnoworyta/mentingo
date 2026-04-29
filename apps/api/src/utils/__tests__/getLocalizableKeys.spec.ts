@@ -34,7 +34,9 @@ describe("hasLocalizableUpdates", () => {
   });
 
   it("ignores default excluded json columns like settings even when provided by the controller", () => {
-    const result = hasLocalizableUpdates(courses, { settings: { lessonSequenceEnabled: false } });
+    const result = hasLocalizableUpdates(courses, {
+      settings: { lessonSequenceEnabled: false, lessonCommentsEnabled: true },
+    });
 
     expect(result).toBe(false);
   });

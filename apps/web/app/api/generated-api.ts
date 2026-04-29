@@ -1833,6 +1833,7 @@ export interface UpdateHasCertificateResponse {
 
 export interface UpdateCourseSettingsBody {
   lessonSequenceEnabled?: boolean;
+  lessonCommentsEnabled?: boolean;
   quizFeedbackEnabled?: boolean;
   certificateFontColor?: string;
   removeCertificateSignature?: boolean;
@@ -1850,6 +1851,8 @@ export interface GetCourseSettingsResponse {
   data: {
     /** @default false */
     lessonSequenceEnabled: boolean;
+    /** @default true */
+    lessonCommentsEnabled: boolean;
     /** @default true */
     quizFeedbackEnabled: boolean;
     /** @default null */
@@ -2283,6 +2286,7 @@ export interface GetLessonByIdResponse {
     hasAutoplayTrigger?: boolean;
     videos?: string[];
     isQuizFeedbackRedacted?: boolean;
+    lessonCommentsEnabled: boolean;
     aiMentorDetails?: {
       minScore: number | null;
       maxScore: number | null;

@@ -285,7 +285,9 @@ export const LessonContent = ({
             onVideoEnded={handleVideoEnded}
           />
 
-          {!isPreviewMode && course.enrolled ? <LessonDiscussion lessonId={lesson.id} /> : null}
+          {!isPreviewMode && course.enrolled && lesson.lessonCommentsEnabled ? (
+            <LessonDiscussion lessonId={lesson.id} />
+          ) : null}
         </div>
       </div>
     </TooltipProvider>

@@ -15,6 +15,7 @@ import type { AxiosError } from "axios";
 
 type UpdateCourseSettingsBody = {
   lessonSequenceEnabled?: boolean;
+  lessonCommentsEnabled?: boolean;
   quizFeedbackEnabled?: boolean;
   removeCertificateSignature?: boolean;
   certificateSignature?: File;
@@ -52,6 +53,7 @@ export function useUpdateCourseSettings() {
           return t("lessons.sequenceUpdatedSuccessfully");
         })
         .with(["quizFeedbackEnabled"], () => t("lessons.quizFeedbackUpdatedSuccessfully"))
+        .with(["lessonCommentsEnabled"], () => t("lessons.lessonCommentsUpdatedSuccessfully"))
         .with(["certificateSignature"], () =>
           t("adminCourseView.toast.certificateUpdatedSuccessfully"),
         )
@@ -77,6 +79,7 @@ export function useUpdateCourseSettings() {
       const description = match(changedValues)
         .with(["lessonSequenceEnabled"], () => t("lessons.sequenceUpdateFailed"))
         .with(["quizFeedbackEnabled"], () => t("lessons.quizFeedbackUpdateFailed"))
+        .with(["lessonCommentsEnabled"], () => t("lessons.lessonCommentsUpdateFailed"))
         .with(["certificateSignature"], () => t("adminCourseView.toast.certificateUpdateError"))
         .with(["removeCertificateSignature"], () =>
           t("adminCourseView.toast.certificateUpdateError"),

@@ -101,7 +101,7 @@ import { PROGRESS_STATUSES } from "src/utils/types/progress.type";
 
 import { getSortOptions } from "../common/helpers/getSortOptions";
 
-import { LESSON_SEQUENCE_ENABLED, QUIZ_FEEDBACK_ENABLED } from "./constants";
+import { LESSON_COMMENTS_ENABLED, LESSON_SEQUENCE_ENABLED, QUIZ_FEEDBACK_ENABLED } from "./constants";
 import { DURATION_DEFAULTS } from "./constants/duration-defaults";
 import { CourseSlugService } from "./course-slug.service";
 import { MasterCourseService } from "./master-course.service";
@@ -1760,6 +1760,7 @@ export class CourseService {
 
       const settings = sql`json_build_object(
         'lessonSequenceEnabled', ${LESSON_SEQUENCE_ENABLED}::boolean,
+        'lessonCommentsEnabled', ${LESSON_COMMENTS_ENABLED}::boolean,
         'quizFeedbackEnabled', ${QUIZ_FEEDBACK_ENABLED}::boolean,
         'certificateSignature', NULL,
         'certificateFontColor', NULL
