@@ -2297,6 +2297,63 @@ export interface GetLessonByIdResponse {
   };
 }
 
+export interface GetLessonCommentsResponse {
+  data: {
+    /** @format uuid */
+    id: string;
+    content: string;
+    createdAt: string;
+    updatedAt: string;
+    parentCommentId: string | null;
+    author: {
+      /** @format uuid */
+      id: string;
+      name: string;
+      avatarUrl: string | null;
+    };
+    replies: {
+      /** @format uuid */
+      id: string;
+      content: string;
+      createdAt: string;
+      updatedAt: string;
+      parentCommentId: string | null;
+      author: {
+        /** @format uuid */
+        id: string;
+        name: string;
+        avatarUrl: string | null;
+      };
+    }[];
+  }[];
+}
+
+export interface CreateLessonCommentBody {
+  /**
+   * @minLength 1
+   * @maxLength 5000
+   */
+  content: string;
+  parentCommentId?: string | null;
+}
+
+export interface CreateLessonCommentResponse {
+  data: {
+    /** @format uuid */
+    id: string;
+    content: string;
+    createdAt: string;
+    updatedAt: string;
+    parentCommentId: string | null;
+    author: {
+      /** @format uuid */
+      id: string;
+      name: string;
+      avatarUrl: string | null;
+    };
+  };
+}
+
 export type BetaCreateLessonBody = {
   title: string;
   type: "content" | "quiz" | "ai_mentor" | "embed";
@@ -7304,6 +7361,40 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/lesson/${id}`,
         method: "GET",
         query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name LessonControllerGetLessonComments
+     * @request GET:/api/lesson/{lessonId}/comments
+     */
+    lessonControllerGetLessonComments: (lessonId: string, params: RequestParams = {}) =>
+      this.request<GetLessonCommentsResponse, any>({
+        path: `/api/lesson/${lessonId}/comments`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name LessonControllerCreateLessonComment
+     * @request POST:/api/lesson/{lessonId}/comments
+     */
+    lessonControllerCreateLessonComment: (
+      lessonId: string,
+      data: CreateLessonCommentBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<CreateLessonCommentResponse, any>({
+        path: `/api/lesson/${lessonId}/comments`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

@@ -177,7 +177,7 @@ if [[ ! -d "$CADDY_DATA_DIR" ]] || [[ ! -d "$CADDY_DATA_DIR/certificates" ]]; th
     echo -e "  ${YELLOW}→${NC} Caddy needs to be configured for HTTPS development"
     echo -e "  ${YELLOW}→${NC} Starting Caddy to generate certificates..."
     echo ""
-    
+
     # On Linux (not Windows or macOS), allow Caddy to bind to privileged ports
     if [ "$IS_LINUX" = true ] && [[ $(id -u) -ne 0 ]]; then
         echo -e "  ${YELLOW}→${NC} On Linux, giving Caddy permission to bind to port 443..."
@@ -199,7 +199,7 @@ if [[ ! -d "$CADDY_DATA_DIR" ]] || [[ ! -d "$CADDY_DATA_DIR/certificates" ]]; th
             echo -e "  ${GREEN}✓${NC} Caddy is running (PID: $CADDY_PID)"
             break
         fi
-        
+
         # Show progress
         if [ $((i % 5)) -eq 0 ]; then
             echo -e "    Still waiting... ($i/$CADDY_MAX_RETRIES seconds)"
@@ -236,37 +236,37 @@ if ! pnpm install --prefer-offline > /dev/null 2>&1; then
 fi
 echo ""
 
-echo -e "${GREEN}[5/11]${NC} Installing ffmpeg..."
-if [ "$IS_MACOS" = true ]; then
-    if ! command -v ffmpeg > /dev/null 2>&1; then
-        echo "  → Installing ffmpeg via Homebrew..."
-        if ! brew install ffmpeg; then
-            echo -e "${RED}✗ Failed to install ffmpeg with Homebrew${NC}"
-            exit 1
-        fi
-    else
-        echo -e "  ${GREEN}✓${NC} ffmpeg already installed"
-    fi
-elif [ "$IS_LINUX" = true ]; then
-    if ! command -v ffmpeg > /dev/null 2>&1; then
-        echo "  → Installing ffmpeg via apt-get (sudo required)..."
-        if ! sudo apt-get update && sudo apt-get install -y ffmpeg; then
-            echo -e "${RED}✗ Failed to install ffmpeg with apt-get${NC}"
-            exit 1
-        fi
-    else
-        echo -e "  ${GREEN}✓${NC} ffmpeg already installed"
-    fi
-elif [ "$IS_WINDOWS" = true ]; then
-    if ! command -v ffmpeg > /dev/null 2>&1; then
-        echo "  → Please install ffmpeg manually from https://ffmpeg.org/download.html"
-        echo "    Add ffmpeg to your PATH and re-run this script."
-        exit 1
-    else
-        echo -e "  ${GREEN}✓${NC} ffmpeg already installed"
-    fi
-fi
-echo ""
+# echo -e "${GREEN}[5/11]${NC} Installing ffmpeg..."
+# if [ "$IS_MACOS" = true ]; then
+#     if ! command -v ffmpeg > /dev/null 2>&1; then
+#         echo "  → Installing ffmpeg via Homebrew..."
+#         if ! brew install ffmpeg; then
+#             echo -e "${RED}✗ Failed to install ffmpeg with Homebrew${NC}"
+#             exit 1
+#         fi
+#     else
+#         echo -e "  ${GREEN}✓${NC} ffmpeg already installed"
+#     fi
+# elif [ "$IS_LINUX" = true ]; then
+#     if ! command -v ffmpeg > /dev/null 2>&1; then
+#         echo "  → Installing ffmpeg via apt-get (sudo required)..."
+#         if ! sudo apt-get update && sudo apt-get install -y ffmpeg; then
+#             echo -e "${RED}✗ Failed to install ffmpeg with apt-get${NC}"
+#             exit 1
+#         fi
+#     else
+#         echo -e "  ${GREEN}✓${NC} ffmpeg already installed"
+#     fi
+# elif [ "$IS_WINDOWS" = true ]; then
+#     if ! command -v ffmpeg > /dev/null 2>&1; then
+#         echo "  → Please install ffmpeg manually from https://ffmpeg.org/download.html"
+#         echo "    Add ffmpeg to your PATH and re-run this script."
+#         exit 1
+#     else
+#         echo -e "  ${GREEN}✓${NC} ffmpeg already installed"
+#     fi
+# fi
+# echo ""
 
 #  Build workspace packages
 echo -e "${GREEN}[6/11]${NC} Building workspace packages..."
@@ -283,7 +283,7 @@ echo -e "${GREEN}[7/11]${NC} Setting up environment files..."
 
 echo "  → Copying apps/api/.env.example to apps/api/.env"
 cp apps/api/.env.example apps/api/.env
-    
+
 # Generate master key
 echo "  → Generating master key..."
 MASTER_KEY=$(openssl rand -base64 32)

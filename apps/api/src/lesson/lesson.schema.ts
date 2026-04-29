@@ -340,6 +340,31 @@ export const initializeLessonContextSchema = Type.Object({
   contextId: UUIDSchema,
 });
 
+export const lessonCommentAuthorSchema = Type.Object({
+  id: UUIDSchema,
+  name: Type.String(),
+  avatarUrl: Type.Union([Type.String(), Type.Null()]),
+});
+
+export const lessonCommentSchema = Type.Object({
+  id: UUIDSchema,
+  content: Type.String(),
+  createdAt: Type.String(),
+  updatedAt: Type.String(),
+  parentCommentId: Type.Union([UUIDSchema, Type.Null()]),
+  author: lessonCommentAuthorSchema,
+});
+
+export const lessonCommentThreadSchema = Type.Object({
+  ...lessonCommentSchema.properties,
+  replies: Type.Array(lessonCommentSchema),
+});
+
+export const createLessonCommentBodySchema = Type.Object({
+  content: Type.String({ minLength: 1, maxLength: 5000 }),
+  parentCommentId: Type.Optional(Type.Union([UUIDSchema, Type.Null()])),
+});
+
 export type InitializeLessonContextBody = Static<typeof initializeLessonContextSchema>;
 export type AdminLessonWithContentSchema = Static<typeof adminLessonSchema>;
 export type LessonForChapterSchema = Static<typeof lessonForChapterSchema>;
@@ -368,3 +393,6 @@ export type CreateEmbedLessonBody = Static<typeof createEmbedLessonSchema>;
 export type UpdateEmbedLessonBody = Static<typeof updateEmbedLessonSchema>;
 export type LessonsFilters = Static<typeof lessonsFilterSchema>;
 export type EnrolledLesson = Static<typeof enrolledLessonSchema>;
+export type CreateLessonCommentBody = Static<typeof createLessonCommentBodySchema>;
+export type LessonComment = Static<typeof lessonCommentSchema>;
+export type LessonCommentThread = Static<typeof lessonCommentThreadSchema>;

@@ -309,6 +309,34 @@ export const lessons = pgTable(
   withTenantIdIndex("lessons"),
 );
 
+export const lessonComments = pgTable(
+  "lesson_comments",
+  {
+    ...id,
+    ...timestamps,
+    lessonId: uuid("lesson_id")
+      .references(() => lessons.id, { onDelete: "cascade" })
+      .notNull(),
+    authorId: uuid("author_id")
+      .references(() => users.id, { onDelete: "cascade" })
+      .notNull(),
+    parentCommentId: uuid("parent_comment_id"),
+    content: text("content").notNull(),
+    tenantId,
+  },
+  withTenantIdIndex("lesson_comments", (table) => ({
+    lessonIdCreatedAtIdx: index("lesson_comments_tenant_id_lesson_id_created_at_idx").on(
+      table.tenantId,
+      table.lessonId,
+      table.createdAt,
+    ),
+    parentCommentIdIdx: index("lesson_comments_tenant_id_parent_comment_id_idx").on(
+      table.tenantId,
+      table.parentCommentId,
+    ),
+  })),
+);
+
 export const aiMentorLessons = pgTable(
   "ai_mentor_lessons",
   {
