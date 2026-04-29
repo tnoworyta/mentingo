@@ -16,6 +16,7 @@ const mockUseCourseSettings = vi.fn(() => ({
   data: {
     quizFeedbackEnabled: true,
     lessonSequenceEnabled: false,
+    lessonCommentsEnabled: true,
   },
   isLoading: false,
 }));
@@ -45,16 +46,18 @@ describe("CourseSettingsSwitches", () => {
       data: {
         quizFeedbackEnabled: true,
         lessonSequenceEnabled: false,
+        lessonCommentsEnabled: true,
       },
       isLoading: false,
     });
   });
 
-  it("renders both switches", () => {
+  it("renders switches", () => {
     renderWith({ withQuery: true }).render(<CourseSettingsSwitches courseId="test-course-id" />);
 
     expect(screen.getByLabelText(/enforce lesson sequence/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/quiz feedback/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/lesson comments/i)).toBeInTheDocument();
   });
 
   it("displays quiz feedback switch as checked when enabled", () => {
@@ -62,6 +65,7 @@ describe("CourseSettingsSwitches", () => {
       data: {
         quizFeedbackEnabled: true,
         lessonSequenceEnabled: false,
+        lessonCommentsEnabled: true,
       },
       isLoading: false,
     });
@@ -77,6 +81,7 @@ describe("CourseSettingsSwitches", () => {
       data: {
         quizFeedbackEnabled: false,
         lessonSequenceEnabled: false,
+        lessonCommentsEnabled: true,
       },
       isLoading: false,
     });
@@ -110,6 +115,7 @@ describe("CourseSettingsSwitches", () => {
       data: {
         quizFeedbackEnabled: false,
         lessonSequenceEnabled: false,
+        lessonCommentsEnabled: true,
       },
       isLoading: false,
     });
@@ -161,6 +167,22 @@ describe("CourseSettingsSwitches", () => {
 
     await waitFor(() => {
       expect(mockMutate).not.toHaveBeenCalled();
+    });
+  });
+
+  it("calls updateCourseSettings when lesson comments switch is toggled", async () => {
+    const user = userEvent.setup();
+
+    renderWith({ withQuery: true }).render(<CourseSettingsSwitches courseId="test-course-id" />);
+
+    const commentsSwitch = screen.getByLabelText(/lesson comments/i);
+    await user.click(commentsSwitch);
+
+    await waitFor(() => {
+      expect(mockMutate).toHaveBeenCalledWith({
+        courseId: "test-course-id",
+        data: { lessonCommentsEnabled: false },
+      });
     });
   });
 });

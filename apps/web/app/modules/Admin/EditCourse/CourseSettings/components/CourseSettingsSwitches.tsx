@@ -19,6 +19,11 @@ export const CourseSettingsSwitches = ({ courseId }: Props) => {
     updateCourseSettings({ courseId, data: { lessonSequenceEnabled: nextValue } });
   };
 
+  const handleLessonCommentsToggle = (nextValue: boolean) => {
+    if (!courseId) return;
+    updateCourseSettings({ courseId, data: { lessonCommentsEnabled: nextValue } });
+  };
+
   const handleQuizFeedbackToggle = (nextValue: boolean) => {
     if (!courseId) return;
     updateCourseSettings({ courseId, data: { quizFeedbackEnabled: nextValue } });
@@ -42,6 +47,14 @@ export const CourseSettingsSwitches = ({ courseId }: Props) => {
       isEnabled: data?.quizFeedbackEnabled,
       onToggle: handleQuizFeedbackToggle,
       ariaLabel: t("adminCourseView.settings.other.enableQuizFeedback"),
+    },
+    {
+      key: "lessonCommentsEnabled",
+      label: t("adminCourseView.settings.other.enableLessonComments"),
+      description: t("adminCourseView.settings.other.enableLessonCommentsDescription"),
+      isEnabled: data?.lessonCommentsEnabled,
+      onToggle: handleLessonCommentsToggle,
+      ariaLabel: t("adminCourseView.settings.other.enableLessonComments"),
     },
   ];
 

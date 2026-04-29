@@ -19,6 +19,7 @@ import { getLessonTypeTranslationKey } from "~/modules/Courses/CourseView/lesson
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 
 import { LessonContentRenderer } from "./LessonContentRenderer";
+import { LessonDiscussion } from "./LessonDiscussion";
 import { isNextBlocked, isPreviousBlocked } from "./utils";
 
 import type { GetCourseResponse, GetLessonByIdResponse } from "~/api/generated-api";
@@ -283,6 +284,10 @@ export const LessonContent = ({
             lessonLoading={lessonLoading}
             onVideoEnded={handleVideoEnded}
           />
+
+          {!isPreviewMode && course.enrolled && lesson.lessonCommentsEnabled ? (
+            <LessonDiscussion lessonId={lesson.id} />
+          ) : null}
         </div>
       </div>
     </TooltipProvider>

@@ -13,8 +13,10 @@ import { StudentLessonProgressModule } from "src/studentLessonProgress/studentLe
 import { LessonController } from "./lesson.controller";
 import { AdminLessonRepository } from "./repositories/adminLesson.repository";
 import { LessonRepository } from "./repositories/lesson.repository";
+import { LessonCommentsRepository } from "./repositories/lessonComments.repository";
 import { AdminLessonService } from "./services/adminLesson.service";
 import { LessonService } from "./services/lesson.service";
+import { LessonCommentsService } from "./services/lessonComments.service";
 
 @Module({
   imports: [
@@ -30,11 +32,19 @@ import { LessonService } from "./services/lesson.service";
   controllers: [LessonController],
   providers: [
     LessonRepository,
+    LessonCommentsRepository,
     AdminLessonService,
     AdminLessonRepository,
     LessonService,
+    LessonCommentsService,
     LocalizationService,
   ],
-  exports: [AdminLessonService, AdminLessonRepository, LessonRepository, LessonService],
+  exports: [
+    AdminLessonService,
+    AdminLessonRepository,
+    LessonRepository,
+    LessonService,
+    LessonCommentsService,
+  ],
 })
 export class LessonModule {}

@@ -43,6 +43,7 @@ import { buildFileTypeRegex } from "src/file/utils/fileTypeRegex";
 import {
   AnswerQuestionBody,
   answerQuestionsForLessonBody,
+  createLessonCommentBodySchema,
   CreateAiMentorLessonBody,
   createAiMentorLessonSchema,
   CreateLessonBody,
@@ -62,9 +63,12 @@ import {
   UpdateEmbedLessonBody,
   enrolledLessonSchema,
   initializeLessonContextSchema,
+  lessonCommentSchema,
+  lessonCommentThreadSchema,
 } from "./lesson.schema";
 import { AdminLessonService } from "./services/adminLesson.service";
 import { LessonService } from "./services/lesson.service";
+import { LessonCommentsService } from "./services/lessonComments.service";
 
 import type { EnrolledLesson, LessonsFilters, LessonShow } from "./lesson.schema";
 
@@ -73,6 +77,7 @@ export class LessonController {
   constructor(
     private readonly adminLessonsService: AdminLessonService,
     private readonly lessonService: LessonService,
+    private readonly lessonCommentsService: LessonCommentsService,
   ) {}
 
   @Get("all")
@@ -128,6 +133,36 @@ export class LessonController {
         language,
       ),
     );
+  }
+
+  @Get(":lessonId/comments")
+  @RequirePermission(PERMISSIONS.COURSE_READ)
+  @Validate({
+    request: [{ type: "param", name: "lessonId", schema: UUIDSchema }],
+    response: baseResponse(Type.Array(lessonCommentThreadSchema)),
+  })
+  async getLessonComments(
+    @Param("lessonId") lessonId: UUIDType,
+    @CurrentUser() currentUser: CurrentUserType,
+  ): Promise<BaseResponse<unknown>> {
+    return new BaseResponse(await this.lessonCommentsService.listComments(lessonId, currentUser));
+  }
+
+  @Post(":lessonId/comments")
+  @RequirePermission(PERMISSIONS.COURSE_READ)
+  @Validate({
+    request: [
+      { type: "param", name: "lessonId", schema: UUIDSchema },
+      { type: "body", schema: createLessonCommentBodySchema, required: true },
+    ],
+    response: baseResponse(lessonCommentSchema),
+  })
+  async createLessonComment(
+    @Param("lessonId") lessonId: UUIDType,
+    @Body() body: { content: string; parentCommentId?: UUIDType | null },
+    @CurrentUser() currentUser: CurrentUserType,
+  ): Promise<BaseResponse<unknown>> {
+    return new BaseResponse(await this.lessonCommentsService.createComment(lessonId, currentUser, body));
   }
 
   @Post("beta-create-lesson")

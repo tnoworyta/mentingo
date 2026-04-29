@@ -88,6 +88,8 @@
     "sequenceUpdateFailed": "Nepavyko atnaujinti pamokų sekos",
     "quizFeedbackUpdatedSuccessfully": "Parinktis „Viktorinos atsiliepimai“ sėkmingai atnaujinta",
     "quizFeedbackUpdateFailed": "Nepavyko atnaujinti parinkties „Viktorinos atsiliepimai“.",
+    "lessonCommentsUpdatedSuccessfully": "Parinktis „Pamokų komentarai“ sėkmingai atnaujinta",
+    "lessonCommentsUpdateFailed": "Nepavyko atnaujinti parinkties „Pamokų komentarai“.",
     "settingsUpdatedSuccessfully": "Nustatymai sėkmingai atnaujinti",
     "settingsUpdateFailed": "Nepavyko atnaujinti nustatymų"
   },
@@ -1263,6 +1265,8 @@
         "requireSequentialLessons": "Reikalauti, kad mokiniai baigtų pamokas eilės tvarka",
         "enableQuizFeedback": "Atsiliepimai apie viktoriną",
         "enableQuizFeedbackDescription": "Pateikęs viktoriną, mokinys matys, kurie atsakymai buvo teisingi, neteisingi ar neatsakyti.",
+        "enableLessonComments": "Pamokų komentarai",
+        "enableLessonCommentsDescription": "Leisti užsiregistravusiems mokiniams rašyti ir matyti komentarus po pamokomis.",
         "fallbackLanguageWarningTitle": "Pastaba: trūksta vertimų",
         "fallbackLanguageWarningDescription": "Kai kurie šios kalbos versijos laukai yra tušti. Tose vietose mokiniai matys turinį iš numatytosios kalbos, kol nepridėsite vertimų.",
         "baseLanguageTooltip": "Negalite pakeisti ar pašalinti šios kalbos. Tai yra numatytoji ir visada bus kurso dalis."
